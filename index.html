@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <title>Internal Project Management System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      /* --- sehr schlichtes Styling für Übersichtlichkeit --- */
+      body { font-family: system-ui, Arial, sans-serif; margin: 24px; line-height: 1.4; }
+      header { margin-bottom: 24px; }
+      .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); }
+      section { border: 1px solid #ddd; border-radius: 12px; padding: 16px; }
+      h2 { margin-top: 0; }
+      .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+      input, select, button { padding: 8px; border-radius: 8px; border: 1px solid #ccc; }
+      button { cursor: pointer; }
+      ul { list-style: none; padding-left: 0; }
+      li.task { border: 1px solid #eee; border-radius: 8px; padding: 12px; margin-bottom: 8px; }
+      .actions { margin-top: 8px; display: flex; gap: 8px; }
+      .status { font-weight: bold; }
+      .hint { color: #555; font-size: 0.9rem; }
+      code { background: #f7f7f7; padding: 2px 6px; border-radius: 6px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Internal Project Management System</h1>
+      <p class="hint" id="console-hint">
+        Die Entwicklungs-Konsole zeigt Logs der Getter/Setter (öffnen mit <code>F12</code>).
+      </p>
+    </header>
+
+    <div class="grid">
+      <section>
+        <h2>Manager</h2>
+        <p><strong id="manager-name">–</strong></p>
+        <p id="manager-info">–</p>
+
+        <h3>Gehalt erhöhen</h3>
+        <div class="row">
+          <input id="raise-input" type="number" min="1" step="500" placeholder="Neues Jahresgehalt (z. B. 80000)" />
+          <button id="raise-btn">Erhöhen</button>
+        </div>
+
+        <h3>Projekt zuweisen</h3>
+        <div class="row">
+          <input id="project-input" placeholder="Projektname (z. B. 'Website Relaunch')" />
+          <button id="project-btn">Zuweisen</button>
+        </div>
+        <p>Verwaltete Projekte: <strong id="project-count">0</strong></p>
+      </section>
+
+      <section>
+        <h2>Aufgaben</h2>
+        <div class="row">
+          <input id="newtask-desc" placeholder="Neue Aufgabe (Beschreibung)" />
+          <select id="newtask-emp" title="Mitarbeiter auswählen"></select>
+          <button id="newtask-create">Aufgabe anlegen</button>
+        </div>
+        <ul id="tasks-list"></ul>
+      </section>
+
+      <section>
+        <h2>Konsole – erwartete Ausgaben (Testskript)</h2>
+        <ul>
+          <li><code>Manager Initials: L.S.</code></li>
+          <li><code>Task Status: false</code></li>
+          <li><code>Annual Pay: 75000</code></li>
+          <li><code>Salary cannot be decreased!</code> (Fehlermeldung bei Senkung)</li>
+        </ul>
+        <p class="hint">Diese Logs werden von <code>src/app.js</code> automatisch ausgegeben.</p>
+      </section>
+    </div>
+
+    <!-- Unser App-Script als ES-Modul -->
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
